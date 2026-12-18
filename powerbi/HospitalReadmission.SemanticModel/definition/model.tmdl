@@ -1,0 +1,9 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+
+ref table fact_encounters
+ref table dim_age
+ref table dim_stay
+ref table dim_prior
+ref table dim_date

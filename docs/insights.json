@@ -1,0 +1,23 @@
+{
+  "rows": 101766,
+  "patients": 71518,
+  "early": 11357,
+  "early_rate": 0.11159915885462728,
+  "prior_rate": 0.16554370752284978,
+  "prior_rows": 34136,
+  "none_rate": 0.08437084134259944,
+  "none_rows": 67630,
+  "long_rate": 0.1322521159392879,
+  "short_rate": 0.0969342115963243,
+  "med_rate": 0.11626660541326901,
+  "nomed_rate": 0.09597060205956501,
+  "older_rate": 0.12083502936558702,
+  "model_auc": 0.6412344198606335,
+  "model_holdout_rows": 25442,
+  "question_marks": {
+    "race": 2273,
+    "weight": 98569,
+    "payer_code": 40256,
+    "medical_specialty": 49949
+  }
+}

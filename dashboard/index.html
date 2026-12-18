@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital readmission · Chitrang</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Readmission within 30 days</h1>
+      <p class="sub">Which diabetic hospital encounters come back within a month.</p>
+    </div>
+    <nav>
+      <a class="active" href="index.html">Executive</a>
+      <a href="drill.html">Drill-down</a>
+      <a href="details.html">Details</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" class="loading">Loading encounters…</div>
+    <div id="app" hidden>
+      <section class="filters">
+        <label>Age<select id="age"></select></label>
+        <label>Stay<select id="stay"></select></label>
+        <label>Prior inpatient<select id="prior"></select></label>
+        <label>Diabetes medication<select id="med"></select></label>
+      </section>
+      <div id="chip" class="chip" hidden></div>
+      <section class="kpis" id="kpis"></section>
+      <section class="grid">
+        <div class="card"><div id="ageChart" class="chart"></div></div>
+        <div class="card"><div id="stayChart" class="chart"></div></div>
+      </section>
+      <section class="grid">
+        <div class="card"><div id="priorChart" class="chart"></div></div>
+        <div class="card insights" id="insights"></div>
+      </section>
+    </div>
+  </main>
+  <footer>Built by Chitrang · <a href="https://github.com/CHITRANGrai/hospital-readmission-analytics">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

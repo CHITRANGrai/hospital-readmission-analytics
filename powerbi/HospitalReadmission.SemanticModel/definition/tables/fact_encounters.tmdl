@@ -1,0 +1,69 @@
+table fact_encounters
+
+	column encounter_id
+		dataType: int64
+		sourceColumn: encounter_id
+
+	column patient_nbr
+		dataType: int64
+		sourceColumn: patient_nbr
+
+	column age
+		dataType: string
+		sourceColumn: age
+
+	column gender
+		dataType: string
+		sourceColumn: gender
+
+	column race
+		dataType: string
+		sourceColumn: race
+
+	column time_in_hospital
+		dataType: int64
+		sourceColumn: time_in_hospital
+
+	column number_inpatient
+		dataType: int64
+		sourceColumn: number_inpatient
+
+	column number_emergency
+		dataType: int64
+		sourceColumn: number_emergency
+
+	column number_diagnoses
+		dataType: int64
+		sourceColumn: number_diagnoses
+
+	column diabetesMed
+		dataType: string
+		sourceColumn: diabetesMed
+
+	column readmitted
+		dataType: string
+		sourceColumn: readmitted
+
+	column early_readmit
+		dataType: int64
+		sourceColumn: early_readmit
+
+	column prior_inpatient
+		dataType: string
+		sourceColumn: prior_inpatient
+
+	column stay_band
+		dataType: string
+		sourceColumn: stay_band
+
+	partition fact_encounters = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\hospital-readmission-analytics\\powerbi\\csv\\fact_encounters.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted
+
+	measure Encounters = COUNTROWS(fact_encounters)
+	measure 'Early Readmission Rate' = DIVIDE(SUM(fact_encounters[early_readmit]), [Encounters])

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encounter details · Chitrang</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Encounter details</h1>
+      <p class="sub">Search, sort and export the filtered encounters.</p>
+    </div>
+    <nav>
+      <a href="index.html">Executive</a>
+      <a href="drill.html">Drill-down</a>
+      <a class="active" href="details.html">Details</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" class="loading">Loading encounters…</div>
+    <div id="app" hidden>
+      <section class="filters">
+        <label>Age<select id="age"></select></label>
+        <label>Stay<select id="stay"></select></label>
+        <label>Prior inpatient<select id="prior"></select></label>
+        <label>Search<input id="search" type="search" placeholder="Age, gender or race"></label>
+      </section>
+      <p><button id="export" type="button">Export CSV</button> <span id="count"></span></p>
+      <div class="card" style="overflow:auto">
+        <table>
+          <thead><tr>
+            <th data-key="encounter_id">Encounter</th><th data-key="age">Age</th><th data-key="gender">Gender</th>
+            <th data-key="race">Race</th><th data-key="time_in_hospital">Stay</th><th data-key="number_inpatient">Prior inpatient</th>
+            <th data-key="diabetesMed">Medication</th><th data-key="readmitted">Readmitted</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <footer>Built by Chitrang · <a href="https://github.com/CHITRANGrai/hospital-readmission-analytics">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+table dim_age
+
+	column age_key
+		dataType: int64
+		sourceColumn: age_key
+
+	column age
+		dataType: string
+		sourceColumn: age
+
+	partition dim_age = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\hospital-readmission-analytics\\powerbi\\csv\\dim_age.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted

@@ -1,0 +1,11 @@
+relationship age
+	fromColumn: fact_encounters.age
+	toColumn: dim_age.age
+
+relationship stay
+	fromColumn: fact_encounters.stay_band
+	toColumn: dim_stay.stay_band
+
+relationship prior
+	fromColumn: fact_encounters.prior_inpatient
+	toColumn: dim_prior.prior_inpatient

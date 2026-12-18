@@ -1,0 +1,14 @@
+{
+  "name": "Chitrang Hospital",
+  "dataColors": [
+    "#12355B",
+    "#C4493A",
+    "#0F6E56",
+    "#1D4E89",
+    "#B45309",
+    "#5F0F40"
+  ],
+  "background": "#F5F7FA",
+  "foreground": "#122033",
+  "tableAccent": "#12355B"
+}

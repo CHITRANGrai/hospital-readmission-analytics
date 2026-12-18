@@ -1,0 +1,19 @@
+# Readmission measures
+# Author: Chitrang
+# The source file has no encounter date. Year measures describe the published 1999-2008 window and cannot be calculated from an encounter date.
+
+Encounters = COUNTROWS ( fact_encounters )
+Patients = DISTINCTCOUNT ( fact_encounters[patient_nbr] )
+Early Readmissions = SUM ( fact_encounters[early_readmit] )
+Early Readmission Rate = DIVIDE ( [Early Readmissions], [Encounters] )
+Prior Inpatient Encounters = CALCULATE ( [Encounters], fact_encounters[prior_inpatient] = "prior inpatient" )
+No Prior Encounters = CALCULATE ( [Encounters], fact_encounters[prior_inpatient] = "no prior inpatient" )
+Prior Inpatient Rate = CALCULATE ( [Early Readmission Rate], fact_encounters[prior_inpatient] = "prior inpatient" )
+No Prior Rate = CALCULATE ( [Early Readmission Rate], fact_encounters[prior_inpatient] = "no prior inpatient" )
+Rate Gap = [Prior Inpatient Rate] - [No Prior Rate]
+Share of Early Readmissions = DIVIDE ( [Early Readmissions], CALCULATE ( [Early Readmissions], ALLSELECTED ( fact_encounters ) ) )
+Age Rank = RANKX ( ALLSELECTED ( dim_age ), [Early Readmission Rate], , DESC, DENSE )
+Average Stay = AVERAGE ( fact_encounters[time_in_hospital] )
+Long Stay Rate = CALCULATE ( [Early Readmission Rate], fact_encounters[stay_band] = "7-14 days" )
+Short Stay Rate = CALCULATE ( [Early Readmission Rate], fact_encounters[stay_band] = "1-3 days" )
+Medication Rate = CALCULATE ( [Early Readmission Rate], fact_encounters[diabetesMed] = "Yes" )
