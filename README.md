@@ -24,7 +24,7 @@ Start follow-up with patients who already had an inpatient visit in the prior ye
 
 ## Dashboard
 
-Live demo: pending deployment
+Live demo: https://hospital-readmission-analytics.vercel.app
 
 ![Executive](docs/screenshots/executive.png)
 ![Drill-down](docs/screenshots/drill.png)
