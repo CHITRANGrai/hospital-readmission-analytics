@@ -1,0 +1,18 @@
+table 'Axis4'
+	lineageTag: aa031c91-3d1a-5792-afbf-b67ef31d25f8
+
+	column 'Diabetes medication'
+		dataType: string
+		lineageTag: 0e5f150d-4d44-57a1-8a2c-ff07330079a9
+		summarizeBy: none
+		sourceColumn: Diabetes medication
+
+	partition 'Axis4' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\hospital-readmission-analytics\powerbi\Published\csv\Axis4.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Diabetes medication", type text}}, "en-US")
+			in
+				Typed

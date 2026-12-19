@@ -1,0 +1,15 @@
+relationship b31acacc-16a5-545d-b942-f54ccc5499ba
+	fromColumn: Activity.'Age group'
+	toColumn: Axis1.'Age group'
+
+relationship c0fcf935-090c-5409-9ea6-14e36d66a9c5
+	fromColumn: Activity.'Prior care'
+	toColumn: Axis2.'Prior care'
+
+relationship 9bbecfd4-95b3-56c6-8333-a1ff05d07ffa
+	fromColumn: Activity.'Stay band'
+	toColumn: Axis3.'Stay band'
+
+relationship 6408f319-5a1a-5e1f-b21f-e425c35dd4ee
+	fromColumn: Activity.'Diabetes medication'
+	toColumn: Axis4.'Diabetes medication'

@@ -1,0 +1,132 @@
+table 'Activity'
+	lineageTag: 733922d4-aa13-54d7-823d-fe9acb7c6cda
+
+	measure 'Early rate' = AVERAGE(Activity[Early flag])
+		formatString: 0.00%
+		lineageTag: 5ae3b2d8-1222-5f9b-8c68-11b11584fffc
+
+	measure 'Encounters' = COUNTROWS(Activity)
+		formatString: #,0
+		lineageTag: 084b74bf-5d05-5b5c-9718-5456e9d17c38
+
+	measure 'Early returns' = SUM(Activity[Early flag])
+		formatString: #,0
+		lineageTag: 27e81200-d272-595f-817e-d3e840b207cb
+
+	measure 'Mean stay in days' = AVERAGE(Activity[Days])
+		formatString: #,0.00
+		lineageTag: ceda1281-c0a5-5868-9f6f-125b505a2bea
+
+	measure 'Patients' = DISTINCTCOUNT(Activity[Patient code])
+		formatString: #,0
+		lineageTag: eeb5fe02-8434-5753-a138-5371c3015ad9
+
+	measure 'Mean diagnoses' = AVERAGE(Activity[Diagnoses])
+		formatString: #,0.00
+		lineageTag: d2e09cbf-8e20-5116-a9b9-364169e5c31d
+
+	measure 'Bed days' = SUM(Activity[Days])
+		formatString: #,0
+		lineageTag: 8002a825-e6f6-5f84-88c9-b39c987701b5
+
+	measure 'Median stay' = MEDIAN(Activity[Days])
+		formatString: #,0.00
+		lineageTag: 9e66a27a-62a0-5ecc-80d1-b2c2630a52e9
+
+	measure 'Encounters per patient' = DIVIDE([Encounters], [Patients])
+		formatString: #,0.00
+		lineageTag: 0505983d-acc4-5b38-8619-03943d5455d5
+
+	measure 'Mean prior admissions' = AVERAGE(Activity[Prior admissions])
+		formatString: #,0.00
+		lineageTag: fa4708b8-f100-5403-adec-d5549a31bf9a
+
+	measure 'Mean prior emergency visits' = AVERAGE(Activity[Emergency visits])
+		formatString: #,0.00
+		lineageTag: e7b6fab9-ae8a-5419-8307-a1ffb4e69c23
+
+	measure 'Longest stay' = MAX(Activity[Days])
+		formatString: #,0
+		lineageTag: 1e2433bc-2752-53d5-8c4a-31bc6842a4a8
+
+	column 'Encounter'
+		dataType: int64
+		lineageTag: e4e29d44-626d-52f3-981c-c7338c478897
+		summarizeBy: none
+		sourceColumn: Encounter
+
+	column 'Age group'
+		dataType: string
+		lineageTag: f0b47c29-cfc7-5103-bb40-4ed2f676f0ee
+		summarizeBy: none
+		sourceColumn: Age group
+
+	column 'Prior care'
+		dataType: string
+		lineageTag: 65c77570-27b9-5797-9532-04463b43b6f1
+		summarizeBy: none
+		sourceColumn: Prior care
+
+	column 'Stay band'
+		dataType: string
+		lineageTag: 6924a8c5-091f-5a43-852c-1bc5857d878a
+		summarizeBy: none
+		sourceColumn: Stay band
+
+	column 'Days'
+		dataType: int64
+		lineageTag: 2d91dac7-4c9e-5f0f-a972-c1f5bcb9dc04
+		summarizeBy: none
+		sourceColumn: Days
+
+	column 'Diabetes medication'
+		dataType: string
+		lineageTag: 2ffe0113-be70-55df-aef4-a8e51519ad1d
+		summarizeBy: none
+		sourceColumn: Diabetes medication
+
+	column 'Diagnoses'
+		dataType: int64
+		lineageTag: 474c2f1d-f83f-5280-8692-4046a11c00f9
+		summarizeBy: none
+		sourceColumn: Diagnoses
+
+	column 'Emergency visits'
+		dataType: int64
+		lineageTag: 04fb0cb5-cf64-5c60-ba19-97f9e0f7ed18
+		summarizeBy: none
+		sourceColumn: Emergency visits
+
+	column 'Readmission'
+		dataType: string
+		lineageTag: 8af1a05d-b959-58b4-8bc0-2d3f4a66d19e
+		summarizeBy: none
+		sourceColumn: Readmission
+
+	column 'Early flag'
+		dataType: int64
+		lineageTag: f631edd9-948a-5a42-b84c-c953d9c32ebc
+		summarizeBy: none
+		sourceColumn: Early flag
+
+	column 'Patient code'
+		dataType: int64
+		lineageTag: 0ad06a43-a084-579a-8106-32dcfe90bc05
+		summarizeBy: none
+		sourceColumn: Patient code
+
+	column 'Prior admissions'
+		dataType: int64
+		lineageTag: d6498602-ec4b-5b81-b082-18edab56badd
+		summarizeBy: none
+		sourceColumn: Prior admissions
+
+	partition 'Activity' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\hospital-readmission-analytics\powerbi\Published\csv\Activity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Encounter", Int64.Type}, {"Age group", type text}, {"Prior care", type text}, {"Stay band", type text}, {"Days", Int64.Type}, {"Diabetes medication", type text}, {"Diagnoses", Int64.Type}, {"Emergency visits", Int64.Type}, {"Readmission", type text}, {"Early flag", Int64.Type}, {"Patient code", Int64.Type}, {"Prior admissions", Int64.Type}}, "en-US")
+			in
+				Typed

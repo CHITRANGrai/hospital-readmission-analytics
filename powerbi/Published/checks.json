@@ -1,0 +1,87 @@
+[
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Early rate], \"m1\", [Encounters], \"m2\", [Early returns], \"m3\", [Mean stay in days], \"m4\", [Patients], \"m5\", [Mean diagnoses], \"m6\", [Bed days], \"m7\", [Median stay], \"m8\", [Encounters per patient], \"m9\", [Mean prior admissions], \"m10\", [Mean prior emergency visits], \"m11\", [Longest stay]))",
+    "expected": [
+      0.11159915885462728,
+      101766.0,
+      11357.0,
+      4.395986871843248,
+      71518.0,
+      7.422606764538254,
+      447362.0,
+      4.0,
+      1.4229424760200229,
+      0.635565906098304,
+      0.19783621248747127,
+      14.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Early rate], \"m1\", [Encounters], \"m2\", [Early returns], \"m3\", [Mean stay in days], \"m4\", [Patients], \"m5\", [Mean diagnoses], \"m6\", [Bed days], \"m7\", [Median stay], \"m8\", [Encounters per patient], \"m9\", [Mean prior admissions], \"m10\", [Mean prior emergency visits], \"m11\", [Longest stay]), Axis1[Age group] = \"[70-80)\")",
+    "expected": [
+      0.11773055086696332,
+      26068.0,
+      3069.0,
+      4.590877704465245,
+      18584.0,
+      7.651795304588001,
+      119675.0,
+      4.0,
+      1.4027120103314679,
+      0.6103651987110634,
+      0.131080251649532,
+      14.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Early rate], \"m1\", [Encounters], \"m2\", [Early returns], \"m3\", [Mean stay in days], \"m4\", [Patients], \"m5\", [Mean diagnoses], \"m6\", [Bed days], \"m7\", [Median stay], \"m8\", [Encounters per patient], \"m9\", [Mean prior admissions], \"m10\", [Mean prior emergency visits], \"m11\", [Longest stay]), Axis2[Prior care] = \"no prior inpatient\")",
+    "expected": [
+      0.08437084134259944,
+      67630.0,
+      5706.0,
+      4.209729410025137,
+      63764.0,
+      7.2403814875055446,
+      284704.0,
+      3.0,
+      1.0606298224703594,
+      0.0,
+      0.09370102025728227,
+      14.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Early rate], \"m1\", [Encounters], \"m2\", [Early returns], \"m3\", [Mean stay in days], \"m4\", [Patients], \"m5\", [Mean diagnoses], \"m6\", [Bed days], \"m7\", [Median stay], \"m8\", [Encounters per patient], \"m9\", [Mean prior admissions], \"m10\", [Mean prior emergency visits], \"m11\", [Longest stay]), Axis3[Stay band] = \"1-3 days\")",
+    "expected": [
+      0.0969342115963243,
+      49188.0,
+      4768.0,
+      2.0721314141660567,
+      40275.0,
+      7.021448320728633,
+      101924.0,
+      2.0,
+      1.2213035381750466,
+      0.5531633731804505,
+      0.20480605025616003,
+      3.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Early rate], \"m1\", [Encounters], \"m2\", [Early returns], \"m3\", [Mean stay in days], \"m4\", [Patients], \"m5\", [Mean diagnoses], \"m6\", [Bed days], \"m7\", [Median stay], \"m8\", [Encounters per patient], \"m9\", [Mean prior admissions], \"m10\", [Mean prior emergency visits], \"m11\", [Longest stay]), Axis4[Diabetes medication] = \"Yes\")",
+    "expected": [
+      0.11626660541326901,
+      78363.0,
+      9111.0,
+      4.497977361765119,
+      56178.0,
+      7.444993172798387,
+      352475.0,
+      4.0,
+      1.3949054790131368,
+      0.6535099472965558,
+      0.21101795490218597,
+      14.0
+    ]
+  }
+]
